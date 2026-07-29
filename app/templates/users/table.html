@@ -1,23 +1,31 @@
-<table border="1">
+<table border="1" cellpadding="8">
 
-<tr>
-    <th>ID</th>
-    <th>DNI</th>
-    <th>Nombres</th>
-    <th>Email</th>
-</tr>
+    <tr>
+        <th>ID</th>
+        <th>DNI</th>
+        <th>Nombres</th>
+        <th>Apellidos</th>
+        <th>Email</th>
+        <th>Teléfono</th>
+        <th>Dirección</th>
+        <th>Fecha de creación</th>
+    </tr>
 
+    {% for user in users %}
 
-{% for user in users %}
+    <tr>
 
-<tr>
-    <td>{{ user["id"] }}</td>
-    <td>{{ user["dni"] }}</td>
-    <td>{{ user["given_name"] }}</td>
-    <td>{{ user["email"] }}</td>
-</tr>
+        <td>{{ user["id"] }}</td>
+        <td>{{ user["dni"] }}</td>
+        <td>{{ user["given_name"] }}</td>
+        <td>{{ user["family_name"] }}</td>
+        <td>{{ user["email"] }}</td>
+        <td>{{ user["phone_number"] }}</td>
+        <td>{{ user["address"] }}</td>
+        <td>{{ user["created_at"] }}</td>
 
-{% endfor %}
+    </tr>
 
+    {% endfor %}
 
 </table>

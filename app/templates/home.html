@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+
+{% block title %}
+Inicio
+{% endblock %}
+
+{% block content %}
+
+<div class="text-center mb-5">
+
+    <h1>Sistema de Gestión de Usuarios</h1>
+
+    <p class="lead">
+        Aplicación desarrollada con Flask, SQLite, Jinja2 y HTMX.
+    </p>
+
+</div>
+
+<div class="row">
+
+    <!-- CRUD -->
+    <div class="col-md-4 mb-4">
+
+        <div class="card h-100 shadow">
+
+            <div class="card-body text-center">
+
+                <h3>👥 CRUD Usuarios</h3>
+
+                <p>
+                    Administra los usuarios registrados en el sistema.
+                </p>
+
+                <a href="{{ url_for('users.list_users') }}"
+                   class="btn btn-primary mb-2 w-100">
+
+                    Ver usuarios
+
+                </a>
+
+                <a href="{{ url_for('users.create_user_form') }}"
+                   class="btn btn-success w-100">
+
+                    Crear usuario
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- API -->
+    <div class="col-md-4 mb-4">
+
+        <div class="card h-100 shadow">
+
+            <div class="card-body text-center">
+
+                <h3>🌐 API REST</h3>
+
+                <p>
+                    Consulta los endpoints JSON del proyecto.
+                </p>
+
+                <a href="/api/users"
+                   class="btn btn-info w-100 mb-2">
+
+                    Ver usuarios JSON
+
+                </a>
+
+                <form action="/api/users/search" method="GET">
+
+                    <input
+                        class="form-control mb-2"
+                        type="text"
+                        name="given_name"
+                        placeholder="Buscar por nombre"
+                        required>
+
+                    <button
+                        class="btn btn-warning w-100">
+
+                        Buscar usuario
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- HTMX -->
+    <div class="col-md-4 mb-4">
+
+        <div class="card h-100 shadow">
+
+            <div class="card-body text-center">
+
+                <h3>⚡ HTMX</h3>
+
+                <p>
+                    Visualiza el consumo de la API desde el frontend.
+                </p>
+
+                <a href="/users/api-view"
+                   class="btn btn-dark w-100">
+
+                    Ir a HTMX
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<hr>
+
+<div class="text-center">
+
+    <h5>Tecnologías utilizadas</h5>
+
+    <span class="badge bg-primary">Flask</span>
+
+    <span class="badge bg-secondary">SQLite</span>
+
+    <span class="badge bg-success">Jinja2</span>
+
+    <span class="badge bg-warning text-dark">HTMX</span>
+
+</div>
+
+{% endblock %}

@@ -1,85 +1,91 @@
 {% extends "base.html" %}
 
-
 {% block title %}
 Usuarios
 {% endblock %}
 
-
 {% block content %}
 
-<h1>Lista de usuarios</h1>
+<h1 class="mb-4">Lista de usuarios</h1>
 
-
-<a href="/users/new">
-    Nuevo usuario
+<a href="{{ url_for('users.create_user_form') }}"
+   class="btn btn-success mb-3">
+    ➕ Nuevo usuario
 </a>
 
+<table class="table table-striped table-hover table-bordered align-middle">
 
-<table border="1">
+    <thead class="table-dark">
 
-<tr>
-    <th>ID</th>
-    <th>DNI</th>
-    <th>Nombres</th>
-    <th>Email</th>
-    <th>Acciones</th>
-</tr>
+        <tr>
+            <th>ID</th>
+            <th>DNI</th>
+            <th>Nombres</th>
+            <th>Email</th>
+            <th>Teléfono</th>
+            <th>Dirección</th>
+            <th style="width: 240px;">Acciones</th>
+        </tr>
 
+    </thead>
 
-{% for user in users %}
+    <tbody>
 
-<tr>
+        {% for user in users %}
 
-<td>
-    {{ user["id"] }}
-</td>
+        <tr>
 
-<td>
-    {{ user["dni"] }}
-</td>
+            <td>{{ user["id"] }}</td>
 
-<td>
-    {{ user["given_name"] }}
-    {{ user["family_name"] }}
-</td>
+            <td>{{ user["dni"] }}</td>
 
-<td>
-    {{ user["email"] }}
-</td>
+            <td>
+                {{ user["given_name"] }}
+                {{ user["family_name"] }}
+            </td>
 
-<td>
+            <td>{{ user["email"] }}</td>
 
-<a href="/users/{{ user['id'] }}">
-    Ver
-</a>
+            <td>{{ user["phone_number"] }}</td>
 
+            <td>{{ user["address"] }}</td>
 
-<a href="/users/{{ user['id'] }}/edit">
-    Editar
-</a>
+            <td>
 
+                <a
+                    href="{{ url_for('users.user_detail', id=user['id']) }}"
+                    class="btn btn-primary btn-sm">
+                    👁 Ver
+                </a>
 
-<form action="/users/{{ user['id'] }}/delete"
-      method="POST"
-      style="display:inline">
+                <a
+                    href="{{ url_for('users.edit_user_form', id=user['id']) }}"
+                    class="btn btn-warning btn-sm">
+                    ✏️ Editar
+                </a>
 
-<button>
-    Eliminar
-</button>
+                <form
+                    action="{{ url_for('users.remove_user', id=user['id']) }}"
+                    method="POST"
+                    style="display:inline;"
+                    onsubmit="return confirm('¿Está seguro de eliminar este usuario?');">
 
-</form>
+                    <button
+                        type="submit"
+                        class="btn btn-danger btn-sm">
+                        🗑 Eliminar
+                    </button>
 
+                </form>
 
-</td>
+            </td>
 
-</tr>
+        </tr>
 
+        {% endfor %}
 
-{% endfor %}
-
+    </tbody>
 
 </table>
-
 
 {% endblock %}
