@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+Usuarios
+{% endblock %}
+
+
+{% block content %}
+
+<h1>Lista de usuarios</h1>
+
+
+<a href="/users/new">
+    Nuevo usuario
+</a>
+
+
+<table border="1">
+
+<tr>
+    <th>ID</th>
+    <th>DNI</th>
+    <th>Nombres</th>
+    <th>Email</th>
+    <th>Acciones</th>
+</tr>
+
+
+{% for user in users %}
+
+<tr>
+
+<td>
+    {{ user["id"] }}
+</td>
+
+<td>
+    {{ user["dni"] }}
+</td>
+
+<td>
+    {{ user["given_name"] }}
+    {{ user["family_name"] }}
+</td>
+
+<td>
+    {{ user["email"] }}
+</td>
+
+<td>
+
+<a href="/users/{{ user['id'] }}">
+    Ver
+</a>
+
+
+<a href="/users/{{ user['id'] }}/edit">
+    Editar
+</a>
+
+
+<form action="/users/{{ user['id'] }}/delete"
+      method="POST"
+      style="display:inline">
+
+<button>
+    Eliminar
+</button>
+
+</form>
+
+
+</td>
+
+</tr>
+
+
+{% endfor %}
+
+
+</table>
+
+
+{% endblock %}

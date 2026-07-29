@@ -1,0 +1,23 @@
+<table border="1">
+
+<tr>
+    <th>ID</th>
+    <th>DNI</th>
+    <th>Nombres</th>
+    <th>Email</th>
+</tr>
+
+
+{% for user in users %}
+
+<tr>
+    <td>{{ user["id"] }}</td>
+    <td>{{ user["dni"] }}</td>
+    <td>{{ user["given_name"] }}</td>
+    <td>{{ user["email"] }}</td>
+</tr>
+
+{% endfor %}
+
+
+</table>

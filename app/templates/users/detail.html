@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+
+
+<h1>
+Detalle usuario
+</h1>
+
+
+<p>
+ID:
+{{ user["id"] }}
+</p>
+
+
+<p>
+DNI:
+{{ user["dni"] }}
+</p>
+
+
+<p>
+Nombre:
+{{ user["given_name"] }}
+</p>
+
+
+<p>
+Apellido:
+{{ user["family_name"] }}
+</p>
+
+
+<p>
+Email:
+{{ user["email"] }}
+</p>
+
+
+<p>
+Teléfono:
+{{ user["phone_number"] }}
+</p>
+
+
+<p>
+Dirección:
+{{ user["address"] }}
+</p>
+
+
+{% endblock %}

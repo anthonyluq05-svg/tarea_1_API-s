@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Editar usuario</h1>
+
+<form action="{{ url_for('users.edit_user', id=user['id']) }}" method="POST">
+
+<input 
+name="dni"
+value="{{ user['dni'] }}">
+
+<input 
+name="given_name"
+value="{{ user['given_name'] }}">
+
+<input 
+name="family_name"
+value="{{ user['family_name'] }}">
+
+<input 
+name="email"
+value="{{ user['email'] }}">
+
+<input 
+name="phone_number"
+value="{{ user['phone_number'] }}">
+
+<input 
+name="address"
+value="{{ user['address'] }}">
+
+<button type="submit">
+Actualizar
+</button>
+
+</form>
+
+{% endblock %}

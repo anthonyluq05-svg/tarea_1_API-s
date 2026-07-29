@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Crear usuario</h1>
+
+<form action="{{ url_for('users.create_user') }}" method="POST">
+
+<label>DNI</label>
+<input name="dni">
+
+<label>Nombres</label>
+<input name="given_name">
+
+<label>Apellidos</label>
+<input name="family_name">
+
+<label>Email</label>
+<input name="email">
+
+<label>Teléfono</label>
+<input name="phone_number">
+
+<label>Dirección</label>
+<input name="address">
+
+<button type="submit">
+Guardar
+</button>
+
+</form>
+
+{% endblock %}
