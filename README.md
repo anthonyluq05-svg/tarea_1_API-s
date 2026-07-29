@@ -191,4 +191,15 @@ https://github.com/anthonyluq05-svg/tarea_1_API-s
 
 **Anthony Luque**
 
+# capturas del funcionamiento
+
+<img width="1237" height="786" alt="image" src="https://github.com/user-attachments/assets/3ea8e931-b926-4800-93f7-8cbd1377ea3a" />
+
+<img width="1226" height="741" alt="image" src="https://github.com/user-attachments/assets/b3b6c867-0e8c-42e2-8a6f-8b890b263610" />
+
+<img width="1212" height="795" alt="image" src="https://github.com/user-attachments/assets/5bb5f623-97c8-4da5-b6f6-965ca01901b3" />
+
+<img width="1230" height="548" alt="image" src="https://github.com/user-attachments/assets/66b282af-4c5b-4d83-8e48-b11a5242b373" />
+
+<img width="452" height="377" alt="image" src="https://github.com/user-attachments/assets/ccd3f6ee-91f8-41ab-86e8-a3863ff8d681" />
 
